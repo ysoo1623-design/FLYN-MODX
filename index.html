@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✈️ FLYN NETWORK TERMINAL ✈️</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <style>
+        :root { --red: #ff003c; --gold: #ffcc00; --bg: rgba(10, 10, 10, 0.98); }
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: sans-serif; background: #000; }
+        iframe { width: 100%; height: 100%; border: none; position: absolute; z-index: 1; }
+        .drag-box { position: fixed; z-index: 9999; background: var(--bg); border: 2px solid var(--red); border-radius: 12px; padding: 15px; text-align: center; box-shadow: 0 0 20px rgba(255, 0, 60, 0.4); width: 200px; color: white; top: 20px; right: 20px; }
+        .header { font-size: 12px; font-weight: bold; color: var(--red); margin-bottom: 10px; border-bottom: 1px solid #333; }
+        .multiplier { font-size: 32px; font-weight: 900; color: var(--gold); margin: 10px 0; }
+        .btn { width: 100%; padding: 10px; margin-top: 8px; background: var(--red); border: none; color: #fff; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        input { width: 90%; padding: 8px; margin-bottom: 10px; background: #222; border: 1px solid #444; color: #fff; text-align: center; }
+        .screen { display: none; }
+        .active { display: block; }
+    </style>
+</head>
+<body>
+
+<iframe src="https://www.rajagames14.com/#/register?invitationCode=762413121411"></iframe>
+
+<div id="c-panel" class="drag-box">
+    <div class="header">✈️ FLYN NETWORK TERMINAL ✈️</div>
+    
+    <div id="login-screen" class="screen active">
+        <p style="font-size: 10px;">ENTER PREMIUM KEY</p>
+        <input type="text" id="key-input" placeholder="FLYN-XXXXXX">
+        <button class="btn" id="login-btn" onclick="validateKey()">ACTIVATE</button>
+    </div>
+
+    <div id="main-ui" class="screen">
+        <div id="display-val" class="multiplier">READY</div>
+        <div style="font-size: 10px; color: #00ff00;">PREMIUM ACCESS ACTIVE</div>
+        <button class="btn" onclick="getSignal()">GET PREDICTION</button>
+    </div>
+</div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBmUULdPLLfasvS3HbjN5mpkoxCU8q2t4U",
+        databaseURL: "https://shakil-1102d-default-rtdb.firebaseio.com"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    async function validateKey() {
+        const btn = document.getElementById('login-btn');
+        const key = document.getElementById('key-input').value.trim();
+        
+        if(!key) return alert("Please enter a key");
+        btn.innerText = "VERIFYING...";
+
+        db.ref('active_keys/' + key).once('value', (snapshot) => {
+            const data = snapshot.val();
+            if(data) {
+                if(Date.now() < data.expiry) {
+                    document.getElementById('login-screen').classList.remove('active');
+                    document.getElementById('main-ui').classList.add('active');
+                } else {
+                    alert("KEY EXPIRED! Please buy a new one.");
+                }
+            } else {
+                alert("INVALID KEY! Access Denied.");
+            }
+            btn.innerText = "ACTIVATE";
+        });
+    }
+
+    function getSignal() {
+        const val = document.getElementById('display-val');
+        val.innerText = "CALC...";
+        setTimeout(() => {
+            const crash = (Math.random() * (2.50 - 1.10) + 1.10).toFixed(2);
+            val.innerText = crash + "x";
+        }, 1000);
+    }
+</script>
+</body>
+</html>
